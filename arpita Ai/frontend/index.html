@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeno AI Assistant - Intelligent AI Chatbot</title>
+    <meta name="description" content="Experience lightning-fast intelligence with Zeno AI. A modern, responsive, glassmorphic AI chatbot assistant.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+    <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+    <!-- Main Application Container -->
+    <div class="app-layout" id="appLayout">
+        
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ================================================================ -->
+        <!-- LEFT SIDEBAR                                                     -->
+        <!-- ================================================================ -->
+        <aside class="sidebar" id="sidebar">
+            
+            <!-- Sidebar Header / Logo -->
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="logo-icon-wrapper">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#818cf8"/>
+                                    <stop offset="0.5" stop-color="#c084fc"/>
+                                    <stop offset="1" stop-color="#38bdf8"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">Zeno AI</span>
+
+                    </div>
+                </div>
+                <button class="icon-btn close-sidebar-btn" id="closeSidebarBtn" title="Close Sidebar" aria-label="Close sidebar">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- New Chat Action -->
+            <div class="sidebar-actions">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>+ New Chat</span>
+                    <kbd class="kbd-shortcut">Ctrl+K</kbd>
+                </button>
+            </div>
+
+            <!-- Search Conversations -->
+            <div class="search-box-wrapper">
+                <div class="search-input-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="searchChatsInput" placeholder="Search conversations..." autocomplete="off">
+                    <button class="clear-search-btn" id="clearSearchBtn" title="Clear search" style="display: none;">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat History List -->
+            <div class="chat-history-container">
+                <div class="history-section-label">
+                    <span>Recent Chats</span>
+                    <span class="history-count" id="historyCount">0</span>
+                </div>
+                <div class="chat-history-list" id="chatHistoryList">
+                    <!-- Dynamic chat items populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Sidebar Footer & User Profile -->
+            <div class="sidebar-footer">
+                <button class="sidebar-footer-item" id="settingsBtn" title="Settings">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Settings</span>
+                </button>
+                
+                <div class="user-profile-card">
+                    <div class="user-avatar">
+                        <span>U</span>
+                    </div>
+                    <div class="user-info">
+
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================================================================ -->
+        <!-- MAIN CHAT INTERFACE                                              -->
+        <!-- ================================================================ -->
+        <main class="chat-main" id="chatMain">
+            
+            <!-- Top Navigation Bar -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar menu">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div class="active-chat-info">
+                        <h2 class="active-chat-title" id="activeChatTitle">New Conversation</h2>
+                        <span class="model-badge">
+                            <span class="model-sparkle">✨</span>
+                            <span id="headerModelName"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="backend-status-pill" id="backendStatusPill" title="Backend Connection Status">
+                        <span class="pulse-dot" id="statusDot"></span>
+                        <span class="status-text" id="statusText">Checking Backend...</span>
+                    </div>
+                    <button class="icon-btn" id="exportChatBtn" title="Export conversation (Markdown)" aria-label="Export chat">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    </button>
+                    <button class="icon-btn" id="clearCurrentChatBtn" title="Clear current messages" aria-label="Clear chat">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Scroll Area -->
+            <div class="chat-messages-scroll" id="chatMessagesScroll">
+                
+                <!-- Welcome / Hero Screen (Shown when conversation is empty) -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-hero">
+                        <div class="hero-logo-orb">
+                            <svg class="hero-orb-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#hero-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 17L12 22L22 17" stroke="url(#hero-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12L12 17L22 12" stroke="url(#hero-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="hero-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#818cf8"/>
+                                        <stop offset="0.5" stop-color="#c084fc"/>
+                                        <stop offset="1" stop-color="#38bdf8"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h1 class="welcome-title">How can I help you today?</h1>
+                        <p class="welcome-subtitle">Ask anything, generate clean code, solve complex technical challenges, or explore creative concepts with Zeno AI.</p>
+                    </div>
+
+                    <!-- Suggestion Cards Grid -->
+                    <div class="suggestion-grid">
+                        
+                        <div class="suggestion-card" data-prompt="Explain how WebSockets work compared to traditional HTTP polling with clear architecture examples.">
+                            <div class="card-icon-box card-icon-purple">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                            </div>
+                            <div class="card-text">
+                                <h3 class="card-title">Explain a concept</h3>
+                                <p class="card-desc">Explain how WebSockets work compared to traditional HTTP polling.</p>
+                            </div>
+                            <div class="card-arrow">→</div>
+                        </div>
+
+                        <div class="suggestion-card" data-prompt="Write a modern Python script using asyncio and aiohttp to fetch data concurrently from a REST API with rate-limiting.">
+                            <div class="card-icon-box card-icon-cyan">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div class="card-text">
+                                <h3 class="card-title">Help me write code</h3>
+                                <p class="card-desc">Write an asynchronous Python script with concurrent API fetching.</p>
+                            </div>
+                            <div class="card-arrow">→</div>
+                        </div>
+
+                        <div class="suggestion-card" data-prompt="Generate 3 innovative, high-impact AI SaaS project ideas with suggested tech stacks, architecture, and revenue models.">
+                            <div class="card-icon-box card-icon-pink">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
+                            </div>
+                            <div class="card-text">
+                                <h3 class="card-title">Create a project idea</h3>
+                                <p class="card-desc">Generate 3 innovative SaaS project ideas using AI with architecture details.</p>
+                            </div>
+                            <div class="card-arrow">→</div>
+                        </div>
+
+                        <div class="suggestion-card" data-prompt="Here is my code. Review it, optimize its time complexity, fix potential bugs, and explain the improvements:&#10;&#10;function debounce(fn, delay) {&#10;  let timer;&#10;  return function(...args) {&#10;    clearTimeout(timer);&#10;    timer = setTimeout(() => fn.apply(this, args), delay);&#10;  };&#10;}">
+                            <div class="card-icon-box card-icon-amber">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="14" x="8" y="5" rx="4"/><path d="m19 5-3 3M5 5l3 3M19 19l-3-3M5 19l3-3M2 12h3M19 12h3M10 9h4M10 15h4"/></svg>
+                            </div>
+                            <div class="card-text">
+                                <h3 class="card-title">Debug my code</h3>
+                                <p class="card-desc">Review, optimize, and debug a JavaScript debounce implementation.</p>
+                            </div>
+                            <div class="card-arrow">→</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Messages Feed -->
+                <div class="messages-feed" id="messagesFeed">
+                    <!-- Dynamically created message bubbles -->
+                </div>
+
+                <!-- Animated Loading / Thinking Indicator -->
+                <div class="thinking-wrapper" id="thinkingIndicator" style="display: none;">
+                    <div class="ai-avatar-badge thinking-avatar">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7L12 12L22 7L12 2Z"/></svg>
+                    </div>
+                    <div class="thinking-bubble">
+                        <div class="thinking-dots">
+                            <span class="dot dot-1"></span>
+                            <span class="dot dot-2"></span>
+                            <span class="dot dot-3"></span>
+                        </div>
+                        <span class="thinking-label">Zeno is thinking...</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-wrapper">
+                <div class="chat-input-container">
+                    
+                    <form id="chatForm" class="chat-form">
+                        <div class="input-actions-left">
+                            <button type="button" class="tool-btn" id="clearInputBtn" title="Clear input text" aria-label="Clear input">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                            </button>
+                        </div>
+
+                        <textarea 
+                            id="messageInput" 
+                            class="chat-textarea" 
+                            placeholder="Message Zeno AI... (Press Enter to send, Shift + Enter for new line)" 
+                            rows="1" 
+                            maxlength="6000"
+                            required
+                        ></textarea>
+
+                        <div class="input-actions-right">
+                            <button type="submit" id="sendBtn" class="send-btn" title="Send message" aria-label="Send message">
+                                <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                                <span class="spinner" style="display: none;"></span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="input-footer">
+                        <span class="input-hint"><strong>Shift + Enter</strong> for new line • <strong>Enter</strong> to send</span>
+                        <span class="char-count" id="charCount">0 / 6000</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SETTINGS MODAL                                                   -->
+    <!-- ================================================================ -->
+    <div class="modal-overlay" id="settingsModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <h2>Zeno AI Settings</h2>
+                </div>
+                <button class="icon-btn" id="closeSettingsBtn" aria-label="Close Settings">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- API Endpoint Configuration -->
+                <div class="setting-group">
+                    <label for="backendUrlInput" class="setting-label">Backend REST API Endpoint</label>
+                    <input type="text" id="backendUrlInput" class="setting-input" value="http://127.0.0.1:5000/api/chat">
+                    <span class="setting-description">Default is local Flask server at <code>http://127.0.0.1:5000/api/chat</code>.</span>
+                </div>
+
+                <!-- Custom Persona / System Instruction -->
+                <div class="setting-group">
+                    <label for="personaSelect" class="setting-label">AI Persona / System Mode</label>
+                    <select id="personaSelect" class="setting-select">
+                        <option value="default">Default Intelligent Assistant (Balanced & Friendly)</option>
+                        <option value="developer">Expert Software Architect & Engineer (Code-first)</option>
+                        <option value="concise">Concise & Direct (No fluff, direct answers)</option>
+                        <option value="creative">Creative & Brainstorming Specialist</option>
+                    </select>
+                </div>
+
+                <!-- Backend Connection Test -->
+                <div class="setting-group">
+                    <label class="setting-label">Connection Status</label>
+                    <div class="connection-test-row">
+                        <button type="button" class="secondary-btn" id="testBackendBtn">Test Connection</button>
+                        <span class="test-result-text" id="testResultText">Not tested yet</span>
+                    </div>
+                </div>
+
+                <!-- Clear Data -->
+                <div class="setting-group danger-zone">
+                    <label class="setting-label">Clear All Data</label>
+                    <p class="setting-description">Delete all saved conversation history from browser local storage.</p>
+                    <button type="button" class="danger-btn" id="clearAllHistoryBtn">Clear All Chat History</button>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="primary-btn" id="saveSettingsBtn">Save & Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TOAST NOTIFICATION CONTAINER                                     -->
+    <!-- ================================================================ -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
